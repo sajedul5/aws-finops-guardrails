@@ -24,8 +24,10 @@ module "cost_anomaly" {
 module "offhours" {
   source = "../../modules/offhours-scheduler"
 
-  timezone = var.timezone
-  dry_run  = var.scheduler_dry_run
+  timezone       = var.timezone
+  stop_schedule  = var.stop_schedule
+  start_schedule = var.start_schedule
+  dry_run        = var.scheduler_dry_run
 }
 
 module "s3_lifecycle" {

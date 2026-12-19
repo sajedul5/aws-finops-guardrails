@@ -3,6 +3,8 @@ owner              = "platform-team"
 monthly_budget_usd = 2000
 alert_emails       = ["finops@example.com"]   # each clicks "Confirm subscription"; no AWS login needed
 timezone           = "Asia/Dhaka"
+stop_schedule      = "cron(0 20 ? * SUN-THU *)" # working week Sunday-Thursday; default is MON-FRI
+start_schedule     = "cron(0 8 ? * SUN-THU *)"
 
 # Optional
 # budget_alert_percentages = [50, 80, 100]   # % of monthly_budget_usd

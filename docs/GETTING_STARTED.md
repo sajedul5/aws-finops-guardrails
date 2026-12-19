@@ -20,7 +20,7 @@ cd aws-finops-guardrails
 
 make setup   # creates .venv with the test libraries (one time)
 make demo    # the scheduler stops and starts servers in a FAKE AWS account
-make test    # 41 Terraform tests and 12 Lambda tests, all offline
+make test    # 42 Terraform tests and 12 Lambda tests, all offline
 ```
 
 `make demo` shows the scheduler's safety rules in action:
@@ -74,6 +74,8 @@ monthly_budget_usd       = 1000
 budget_alert_percentages = [50, 80, 100]   # emails at $500, $800, $1,000
 alert_emails             = ["you@example.com", "finance@example.com"]
 timezone                 = "Asia/Dhaka"
+stop_schedule            = "cron(0 20 ? * SUN-THU *)"   # Sunday-Thursday week; default is MON-FRI
+start_schedule           = "cron(0 8 ? * SUN-THU *)"
 enable_cost_anomaly      = true            # false if step 2 found a monitor
 ```
 

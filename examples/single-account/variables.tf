@@ -43,6 +43,18 @@ variable "timezone" {
   default     = "UTC"
 }
 
+variable "stop_schedule" {
+  description = "When to stop tagged resources. Default: 20:00 Monday-Friday. For a Sunday-Thursday week use \"cron(0 20 ? * SUN-THU *)\"."
+  type        = string
+  default     = "cron(0 20 ? * MON-FRI *)"
+}
+
+variable "start_schedule" {
+  description = "When to start them again. Default: 08:00 Monday-Friday. For a Sunday-Thursday week use \"cron(0 8 ? * SUN-THU *)\". null = stop only."
+  type        = string
+  default     = "cron(0 8 ? * MON-FRI *)"
+}
+
 variable "scheduler_dry_run" {
   description = "Start in dry-run: the scheduler only logs what it would stop. Set false after checking the logs."
   type        = bool
