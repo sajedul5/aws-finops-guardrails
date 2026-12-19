@@ -50,10 +50,12 @@ module "tag_enforcement" {
 module "offhours" {
   source = "../../modules/offhours-scheduler"
 
-  name_prefix = var.name_prefix
-  timezone    = var.timezone
-  dry_run     = var.scheduler_dry_run
-  tags        = local.tags
+  name_prefix    = var.name_prefix
+  timezone       = var.timezone
+  stop_schedule  = var.stop_schedule
+  start_schedule = var.start_schedule
+  dry_run        = var.scheduler_dry_run
+  tags           = local.tags
 }
 
 module "s3_logs" {

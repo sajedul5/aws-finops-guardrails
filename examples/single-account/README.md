@@ -6,7 +6,7 @@ The quickest way to stop AWS bill surprises in **one account**. It takes about 1
 |---|---|
 | Budgets | Email at 50%, 80% and 100% of your monthly budget, and when AWS forecasts you'll go over |
 | Cost anomaly detection | Email as soon as spend jumps unexpectedly by more than the threshold |
-| Off-hours scheduler | Stops tagged dev/test EC2 and RDS at 20:00 and starts them at 08:00, Mon–Fri. **Dry-run first.** |
+| Off-hours scheduler | Stops tagged dev/test EC2 and RDS at 20:00 and starts them at 08:00, Mon–Fri by default (set `stop_schedule` and `start_schedule` for another working week). **Dry-run first.** |
 | S3 lifecycle (optional) | Moves old objects to cheaper storage in the buckets you list |
 
 ## Run it
@@ -16,7 +16,7 @@ aws ce get-anomaly-monitors --query "AnomalyMonitors[].MonitorName"   # not [] ?
 ```
 
 ```bash
-cp terraform.tfvars.example terraform.tfvars   # edit owner, budget, emails, timezone
+cp terraform.tfvars.example terraform.tfvars   # edit owner, budget, emails, timezone, working days
 terraform init
 terraform plan                                  # review, then apply it yourself
 ```

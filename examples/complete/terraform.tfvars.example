@@ -4,6 +4,8 @@ cost_center        = "CC-1001"
 monthly_budget_usd = 25000
 alert_emails       = ["finops@example.com", "cto@example.com"]
 timezone           = "Asia/Dhaka"
+stop_schedule      = "cron(0 20 ? * SUN-THU *)" # working week Sunday-Thursday; default is MON-FRI
+start_schedule     = "cron(0 8 ? * SUN-THU *)"
 
 service_budgets_usd = {
   "Amazon Elastic Compute Cloud - Compute" = 10000

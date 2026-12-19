@@ -48,6 +48,24 @@ run "timezone_and_pause" {
   }
 }
 
+run "sunday_to_thursday_week" {
+  command = plan
+
+  variables {
+    timezone       = "Asia/Dhaka"
+    stop_schedule  = "cron(0 20 ? * SUN-THU *)"
+    start_schedule = "cron(0 8 ? * SUN-THU *)"
+  }
+
+  assert {
+    condition = (
+      aws_scheduler_schedule.this["stop"].schedule_expression == "cron(0 20 ? * SUN-THU *)" &&
+      aws_scheduler_schedule.this["start"].schedule_expression == "cron(0 8 ? * SUN-THU *)"
+    )
+    error_message = "Custom working days should reach both schedules."
+  }
+}
+
 run "stop_only" {
   command = plan
 

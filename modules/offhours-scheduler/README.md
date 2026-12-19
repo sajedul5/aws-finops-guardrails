@@ -24,6 +24,10 @@ module "offhours" {
 
   timezone = "Asia/Dhaka"
   dry_run  = true # first week: watch the logs, then set to false
+
+  # The default is Monday-Friday. For a Sunday-Thursday week, as in Bangladesh:
+  stop_schedule  = "cron(0 20 ? * SUN-THU *)"
+  start_schedule = "cron(0 8 ? * SUN-THU *)"
 }
 ```
 Then tag the resources that should sleep at night:
@@ -47,6 +51,7 @@ Running cost: one Lambda invocation per schedule per day, well within the AWS fr
 - **AWS restarts stopped RDS and Aurora automatically after 7 days.** With the default weekday schedule this never happens. If you use `start_schedule = null` (stop only), a database that stays stopped longer will be started again by AWS.
 - **Encrypted EBS volumes:** if a volume uses a customer-managed KMS key, the key policy must let the Lambda role use it, or the instance will fail to start.
 - **Pausing:** set `enabled = false` to pause both schedules, for example during a release week or a late-night incident.
+- **Check the working week, not only the timezone.** The default schedule is Monday–Friday in every timezone.
 - **Times** follow `timezone` (IANA name) and adjust for daylight saving automatically.
 
 <!-- BEGIN_TF_DOCS -->
